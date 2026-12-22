@@ -17,7 +17,6 @@
 /////////////////////////////////////////////////////////////////////
 
 const fetch = require('node-fetch');
-var request = require('request'); 
 
 async function get(endpoint, headers) {
     const options = { headers };
@@ -72,23 +71,13 @@ async function patch(endpoint, headers, body) {
 
 
 async function mydelete(endpoint, headers) {
-    
-  return new Promise(function (resolve, reject) {
-
-    request.delete({
-      url: endpoint,
-      headers: headers
-       
-    },
-      function (error, response, body) {
-
-        if (error) {
-            resolve(false);  
-        } else {
-           resolve(true)  
-        }
-      }); 
-  }); 
+    try {
+        const response = await fetch(endpoint, { method: 'DELETE', headers: headers });
+        await response.text();
+        return true;
+    } catch (error) {
+        return false;
+    }
 }
 
 
